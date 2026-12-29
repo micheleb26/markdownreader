@@ -115,13 +115,23 @@ fn help_file(lang: &str) -> &'static str {
     }
 }
 
+/// Sui BSD Tauri non sa individuare le risorse: i pacchetti le installano sotto questo prefisso.
+const BSD_PREFIX: Option<&str> = if cfg!(target_os = "netbsd") {
+    Some("/usr/pkg")
+} else if cfg!(any(target_os = "freebsd", target_os = "openbsd")) {
+    Some("/usr/local")
+} else {
+    None
+};
+
 /// Percorsi possibili della guida: risorse dell'installazione, oppure radice del pacchetto
 /// portable (l'eseguibile sta in `App/MarkdownReader/`).
 fn help_candidates(resources: Option<&Path>, exe: Option<&Path>, lang: &str) -> Vec<PathBuf> {
     let name = help_file(lang);
     let installed = resources.map(|r| r.join("help").join(name));
     let portable = exe.and_then(|e| e.ancestors().nth(3)).map(|root| root.join(name));
-    installed.into_iter().chain(portable).collect()
+    let bsd = BSD_PREFIX.map(|p| Path::new(p).join("lib/Markdown Reader/help").join(name));
+    installed.into_iter().chain(portable).chain(bsd).collect()
 }
 
 /// Apre la guida utente nel browser predefinito. Non accetta percorsi dal frontend.

@@ -1,6 +1,6 @@
 # Packaging e distribuzione
 
-**Stato:** Windows — installer NSIS prodotto e provato; pacchetto PortableApps.com (.paf.exe) prodotto e provato. Linux e macOS: non ancora pacchettizzati.
+**Stato:** Windows — installer NSIS prodotto e provato; pacchetto PortableApps.com (.paf.exe) prodotto e provato. Linux: deb, rpm, Arch, xbps e tar.gz. macOS: non ancora pacchettizzato.
 
 ## Windows
 
@@ -34,12 +34,30 @@ Prima di pubblicare: rivedere `appinfo.ini` (categoria, homepage) e usare il *Po
 Requisito sul PC ospite: WebView2 Runtime (presente in Windows 10/11 aggiornati).
 - Architettura: x86_64 (ARM64 valutabile con `aarch64-pc-windows-msvc`).
 
-## Linux (non ancora pacchettizzato)
-Compilazione: `scripts/build-linux-docker.ps1` (output in `out/linux/`). Pacchetti previsti:
-`.deb`/`.rpm`/AppImage via `tauri build --bundles deb,rpm,appimage`, PKGBUILD (compilazione da sorgente con le dipendenze
-di `docker/linux-build.Dockerfile`), Flatpak se conveniente (WebKitGTK nel runtime GNOME). Dipendenze runtime:
-`libwebkit2gtk-4.1`, `libgtk-3`, e per i video i plugin GStreamer. Architetture: x86_64 e ARM64 (host Docker ARM64 o
-cross-compilazione).
+## Linux
+
+```powershell
+powershell -File scripts/build-packages.ps1              # amd64 e arm64, poi le prove di installazione
+powershell -File scripts/build-packages.ps1 -Arch amd64 -SkipTests
+```
+Output in `out/packages/dist/`: `.tar.gz` (albero `usr/`), `.deb`, `.rpm`, `.pkg.tar.zst` (Arch) e `.xbps` (Void).
+Lo script sostituisce in `dist/` solo i pacchetti delle architetture compilate, e solo se la compilazione riesce.
+
+Un solo binario per architettura, compilato su Ubuntu 22.04 (glibc 2.35, WebKitGTK 4.1); arm64 è cross-compilato.
+Il layout (eseguibile, `.desktop`, icone, guida) viene dal `.deb` di Tauri, i pacchetti li crea nfpm
+(`packaging/linux/nfpm.yaml`), quello di Void `xbps-create`.
+
+| Pacchetto | Distribuzioni |
+|---|---|
+| `.deb` | Debian 12+, Ubuntu 22.04+ e derivate |
+| `.rpm` | Fedora, AlmaLinux/Rocky/RHEL 10 (serve EPEL), openSUSE Tumbleweed |
+| `.pkg.tar.zst` | Arch e derivate |
+| `.xbps` | Void (glibc; non musl) |
+
+**Non coperte:** RHEL/AlmaLinux/Rocky 9 e CentOS Stream 9 offrono solo WebKitGTK 4.0, mentre Tauri 2 richiede la 4.1
+(servirebbe un Flatpak). Void musl richiederebbe una compilazione a parte.
+
+I pacchetti non sono firmati. Il video richiede i plugin GStreamer della distribuzione.
 
 ## macOS (non verificato)
 `.app`/`.dmg` con `tauri build`. Firma con Developer ID e notarizzazione (`APPLE_*` variabili d'ambiente) obbligatorie per

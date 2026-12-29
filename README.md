@@ -4,8 +4,10 @@ Desktop reader for Markdown (`.md`) documents: simple, lightweight, fast and sec
 Tauri 2 + React + Rust. Free, open source (MIT), **with no ads, telemetry or tracking**;
 local documents are read without an Internet connection.
 
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/Y5V52DD6XO)
+
 > Status: under active development. Built and tested on **Windows x86_64**; Linux build verified in Docker;
-> macOS not verified yet; Windows installer (NSIS) built and tried; PortableApps.com package (.paf.exe) built and tried; Linux/macOS not
+> macOS not verified yet; Windows installer (NSIS) built and tried; PortableApps.com package (.paf.exe) built and tried; Linux packages built in Docker; macOS not
 > packaged yet (see [docs/PACKAGING.md](docs/PACKAGING.md)).
 
 ## Features
@@ -77,7 +79,8 @@ When adding a Tauri command, update both `src-tauri/build.rs` and `src-tauri/cap
 ### Packages
 - Windows installer: `npx tauri build --bundles nsis` (output in `src-tauri/target/release/bundle/nsis/`).
 - Windows portable: after the build, `powershell -File scripts/make-portable.ps1` (output in `out/windows/`).
-- Linux from Windows with Docker Desktop running: `powershell -File scripts/build-linux-docker.ps1` (output in `out/linux/`).
+- Linux from Windows with Docker Desktop running: `powershell -File scripts/build-packages.ps1` builds tar.gz, deb, rpm,
+  Arch and Void packages for x86_64 and ARM64 (output in `out/packages/dist/`).
 
 Details and limits in [docs/PACKAGING.md](docs/PACKAGING.md).
 

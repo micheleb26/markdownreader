@@ -1,0 +1,27 @@
+# Pacchetti deb, rpm e Arch. Eseguito da out/packages/<arch> (vedi docker/packages-make.sh).
+name: markdown-reader
+arch: ${PKG_ARCH}
+version: ${PKG_VERSION}
+release: "1"
+section: utils
+maintainer: michele.b26
+description: Lightweight, open source desktop Markdown reader with no telemetry.
+license: MIT
+
+contents:
+  - src: ./root/usr
+    dst: /usr
+    type: tree
+  - src: /src/LICENSE
+    dst: /usr/share/licenses/markdown-reader/LICENSE
+
+overrides:
+  deb:
+    depends: [libwebkit2gtk-4.1-0, libgtk-3-0]
+    # Codec per la riproduzione dei video.
+    recommends: [gstreamer1.0-plugins-good, gstreamer1.0-plugins-bad, gstreamer1.0-libav]
+  rpm:
+    # Dipendenze per soname: valgono su Fedora, EL10 (con EPEL) e openSUSE, dove i nomi differiscono.
+    depends: ["libwebkit2gtk-4.1.so.0()(64bit)", "libgtk-3.so.0()(64bit)"]
+  archlinux:
+    depends: [webkit2gtk-4.1, gtk3]
