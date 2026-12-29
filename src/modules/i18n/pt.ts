@@ -219,7 +219,7 @@ export const pt: Messages = {
   "settings.restoreTabs": "Reabrir as abas ao iniciar",
   "E_TABS_LIMIT": "No máximo 10 abas podem ficar abertas: feche uma.",
   "E_TAB_OPEN": "Esse arquivo está aberto em outra aba: feche-a primeiro.",
-  "help": "Guia (italiano)",
+  "help": "Guia",
   "about.version": "Versão:",
   "about.author": "Autor:",
   "E_HELP_MISSING": "Guia do usuário não encontrado.",

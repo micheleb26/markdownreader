@@ -1,114 +1,118 @@
 # Markdown Reader
 
-Lettore desktop di documenti Markdown (`.md`): semplice, leggero, veloce e sicuro.
-Tauri 2 + React + Rust. Gratuito, open source (MIT), **senza pubblicità, telemetria o tracciamento**;
-i documenti locali si leggono senza connessione Internet.
+Desktop reader for Markdown (`.md`) documents: simple, lightweight, fast and secure.
+Tauri 2 + React + Rust. Free, open source (MIT), **with no ads, telemetry or tracking**;
+local documents are read without an Internet connection.
 
-> Stato: sviluppo attivo. Compilato e testato su **Windows x86_64**; compilazione Linux verificata in Docker;
-> macOS non ancora verificato; installer Windows (NSIS) prodotto e provato; pacchetto PortableApps.com (.paf.exe) prodotto e provato; Linux/macOS non ancora
-> pacchettizzati (vedi [docs/PACKAGING.md](docs/PACKAGING.md)).
+> Status: under active development. Built and tested on **Windows x86_64**; Linux build verified in Docker;
+> macOS not verified yet; Windows installer (NSIS) built and tried; PortableApps.com package (.paf.exe) built and tried; Linux/macOS not
+> packaged yet (see [docs/PACKAGING.md](docs/PACKAGING.md)).
 
-## Caratteristiche
+## Features
 
-- **Schede** (fino a 10) riaperte all'avvio, nuovo documento e «Salva con nome».
-- **Editor visuale** (WYSIWYG) del Markdown, con copie `.bak` e salvataggio che lascia intatti i blocchi non modificati.
-- Sola lettura (non è un editor): CommonMark + GFM (tabelle, liste di attività, testo barrato), HTML incorporato sanitizzato.
-- Apertura con finestra nativa, trascinamento del file, o «Apri con» dal sistema operativo; gestione di UTF-8/UTF-16/Windows-1252.
-- Ricerca nel testo visualizzato (`Ctrl+F` / `Cmd+F`), con conteggio, successivo/precedente, `Esc` per chiudere.
-- Quattro temi: Light, Dark, Sepia/Warm, Paper (preferenza salvata in locale).
-- Stampa con stile dedicato (indipendente dal tema), tramite la stampa del sistema operativo.
-- Evidenziazione, sottolineatura, appunti e disegno a mano libera, salvati in `.nomefile.md.json` accanto al documento ([docs/ANNOTATIONS.md](docs/ANNOTATIONS.md)); esportazione in PDF.
-- Interfaccia in inglese, italiano, spagnolo, francese, tedesco e portoghese; selezione, copia e menu del tasto destro.
-- Immagini locali e remote, GIF animate, cache locale con limite e funzione «Cancella cache».
-- Video MP4/MKV/AVI/WebM locali e in streaming (HTTP Range), solo su azione esplicita per i remoti.
-- Documenti recenti (rimozione singola o totale, senza mai toccare i file).
-- Modalità portable (PortableApps.com: vedi documentazione di packaging).
+- **Tabs** (up to 10) reopened at startup, new document and “Save as”.
+- **Visual editor** (WYSIWYG) for Markdown, with `.bak` copies and saving that leaves unmodified blocks untouched.
+- Reading view: CommonMark + GFM (tables, task lists, strikethrough), sanitized embedded HTML.
+- Open with the native dialog, by dragging the file, or with “Open with” from the operating system; handles UTF-8/UTF-16/Windows-1252.
+- Search in the displayed text (`Ctrl+F` / `Cmd+F`), with match count, next/previous, `Esc` to close.
+- Four themes: Light, Dark, Sepia/Warm, Paper (preference saved locally).
+- Printing with a dedicated style (independent of the theme), through the operating system's printing.
+- Highlighting, underlining, notes and freehand drawing, saved in `.filename.md.json` next to the document ([docs/ANNOTATIONS.md](docs/ANNOTATIONS.md)); PDF export.
+- Interface and user guide in English, Italian, Spanish, French, German and Portuguese; selection, copy and right-click menu.
+- Local and remote images, animated GIFs, local cache with a size limit and a “Clear cache” function.
+- Local and streaming MP4/MKV/AVI/WebM video (HTTP Range); remote videos only on explicit action.
+- Recent documents (remove one or all, without ever touching the files).
+- Portable mode (PortableApps.com: see the packaging documentation).
 
-Elementi Markdown supportati: titoli, paragrafi, grassetto/corsivo/barrato, elenchi ordinati/non/annidati,
-citazioni, link, immagini, GIF, video, tabelle, codice (inline e a blocchi, solo testo), linee orizzontali,
-liste di attività, HTML sicuro (`details`, `kbd`, `sub`, `sup`, tabelle…). Non supportati: SVG, formule, diagrammi,
-evidenziazione sintattica del codice, note a piè pagina.
+Supported Markdown elements: headings, paragraphs, bold/italic/strikethrough, ordered/unordered/nested lists,
+quotes, links, images, GIFs, video, tables, code (inline and blocks, plain text only), horizontal rules,
+task lists, safe HTML (`details`, `kbd`, `sub`, `sup`, tables…). Not supported: SVG, formulas, diagrams,
+code syntax highlighting, footnotes.
 
-## Sistemi supportati
+## Supported systems
 
-| Piattaforma | Stato |
+| Platform | Status |
 |---|---|
-| Windows 10/11 x86_64 (WebView2) | compilato e testato |
-| Linux x86_64 / ARM64 (WebKitGTK 4.1) | compilato in Docker; test video su desktop reale da fare |
-| macOS Apple Silicon / Intel (WKWebView) | non ancora compilato né testato |
+| Windows 10/11 x86_64 (WebView2) | built and tested |
+| Linux x86_64 / ARM64 (WebKitGTK 4.1) | built in Docker; video testing on a real desktop still to do |
+| macOS Apple Silicon / Intel (WKWebView) | not built or tested yet |
 
-## Sviluppo e compilazione
+## Development and building
 
-### Prerequisiti (da installare, non sono inclusi)
-- **Rust** stabile ≥ 1.77 ([rustup](https://rustup.rs)) e **Node.js** ≥ 20.19 con npm.
-- **Windows**: «Build Tools per Visual Studio» con il carico *Sviluppo desktop con C++*, toolchain Rust `x86_64-pc-windows-msvc`;
-  WebView2 (già presente in Windows 10/11 aggiornati).
+### Prerequisites (to be installed, not included)
+- Stable **Rust** ≥ 1.77 ([rustup](https://rustup.rs)) and **Node.js** ≥ 20.19 with npm.
+- **Windows**: “Build Tools for Visual Studio” with the *Desktop development with C++* workload, Rust toolchain `x86_64-pc-windows-msvc`;
+  WebView2 (already present on up-to-date Windows 10/11).
 - **Linux** (Debian/Ubuntu): `libwebkit2gtk-4.1-dev libgtk-3-dev libsoup-3.0-dev libjavascriptcoregtk-4.1-dev libssl-dev libxdo-dev librsvg2-dev build-essential pkg-config`
-  (elenco di riferimento: [docker/linux-build.Dockerfile](docker/linux-build.Dockerfile)).
-- **macOS**: Xcode Command Line Tools (non ancora verificato).
+  (reference list: [docker/linux-build.Dockerfile](docker/linux-build.Dockerfile)).
+- **macOS**: Xcode Command Line Tools (not verified yet).
 
-### Dopo il clone
-Tutti i comandi dalla **radice del repository**:
+### After cloning
+All commands from the **repository root**:
 
 ```powershell
-npm ci                                 # dipendenze JavaScript (quelle Rust si scaricano alla prima compilazione)
-npm run tauri dev                      # sviluppo con ricarica a caldo (la prima volta compila il backend: qualche minuto)
-npm test                               # test frontend
-cd src-tauri; cargo test --lib         # test backend
-npx tauri build --no-bundle            # eseguibile release senza installer
+npm ci                                 # JavaScript dependencies (Rust ones are downloaded at the first build)
+npm run tauri dev                      # development with hot reload (the first run compiles the backend: a few minutes)
+npm test                               # frontend tests
+cd src-tauri; cargo test --lib         # backend tests
+npx tauri build --no-bundle            # release executable without installer
 ```
 
-L'eseguibile risulta in `src-tauri/target/release/markdown-reader(.exe)`.
-Usare sempre `tauri build` per gli eseguibili: un semplice `cargo build --release` non incorpora il frontend e l'app
-cercherebbe il server di sviluppo. Se `rustc` termina con un errore improvviso (es. `STATUS_ACCESS_VIOLATION`) basta rilanciare il comando.
+The executable ends up in `src-tauri/target/release/markdown-reader(.exe)`.
+Always use `tauri build` for executables: a plain `cargo build --release` does not embed the frontend and the app
+would look for the development server. If `rustc` stops with a sudden error (e.g. `STATUS_ACCESS_VIOLATION`), just run the command again.
 
-### Dove modificare
-| Cosa | Dove |
+### Where to make changes
+| What | Where |
 |---|---|
-| Interfaccia, temi, ricerca, stampa, rendering Markdown, video | `src/` (React + TypeScript) |
-| File, cache, rete, storico, preferenze, protocollo multimediale | `src-tauri/src/` (Rust) |
-| Sostituire il motore Markdown o video | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| Interface, themes, search, printing, Markdown rendering, video | `src/` (React + TypeScript) |
+| Files, cache, network, history, preferences, media protocol | `src-tauri/src/` (Rust) |
+| Replacing the Markdown or video engine | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| User guide, one file per language | `packaging/portableapps/help_*.html` |
 
-Aggiungendo un comando Tauri vanno aggiornati sia `src-tauri/build.rs` sia `src-tauri/capabilities/default.json`
-(un test lo verifica). Il renderer Markdown e il modulo video non devono importare `@tauri-apps/*`: solo
-`src/modules/backend/tauriBackend.ts` può farlo (verificato da `tests/architecture.test.ts`).
+When adding a Tauri command, update both `src-tauri/build.rs` and `src-tauri/capabilities/default.json`
+(a test checks this). The Markdown renderer and the video module must not import `@tauri-apps/*`: only
+`src/modules/backend/tauriBackend.ts` may (checked by `tests/architecture.test.ts`).
 
-### Pacchetti
-- Installer Windows: `npx tauri build --bundles nsis` (output in `src-tauri/target/release/bundle/nsis/`).
-- Portable Windows: dopo la build, `powershell -File scripts/make-portable.ps1` (output in `out/windows/`).
-- Linux da Windows con Docker Desktop attivo: `powershell -File scripts/build-linux-docker.ps1` (output in `out/linux/`).
-Dettagli e limiti in [docs/PACKAGING.md](docs/PACKAGING.md).
+### Packages
+- Windows installer: `npx tauri build --bundles nsis` (output in `src-tauri/target/release/bundle/nsis/`).
+- Windows portable: after the build, `powershell -File scripts/make-portable.ps1` (output in `out/windows/`).
+- Linux from Windows with Docker Desktop running: `powershell -File scripts/build-linux-docker.ps1` (output in `out/linux/`).
 
-## Test
+Details and limits in [docs/PACKAGING.md](docs/PACKAGING.md).
 
-Dalla radice del repository:
+## Tests
+
+From the repository root:
 
 ```powershell
 npm test                                # frontend (Vitest)
 cd src-tauri; cargo test --lib          # backend (Rust)
 ```
 
-Dettagli in [docs/TESTING.md](docs/TESTING.md). Documenti di prova in `samples/`.
+Details in [docs/TESTING.md](docs/TESTING.md). Sample documents in `samples/`.
 
-## Utilizzo
+## Usage
 
-Guida completa: [docs/USER_GUIDE.md](docs/USER_GUIDE.md). In breve: `Ctrl+O` apri, `Ctrl+F` cerca, `Ctrl+P` stampa,
-menu «Recenti», selettore del tema, «Impostazioni» → «Cancella cache».
+Full guide: [docs/USER_GUIDE.md](docs/USER_GUIDE.md). In short: `Ctrl+O` open, `Ctrl+F` search, `Ctrl+P` print,
+“Recent” menu, theme picker, “Settings” → “Clear cache”. The illustrated guide opens from the app, in the interface language.
 
-## Documentazione tecnica
+## Technical documentation
 
-- [Architettura e moduli](docs/ARCHITECTURE.md) — compreso come sostituire il motore Markdown o video
-- [Sicurezza](docs/SECURITY.md)
-- [Video: motore, codec, limiti](docs/VIDEO.md)
-- [Dipendenze e licenze](docs/DEPENDENCIES.md)
-- [Decisioni e assunti](docs/DECISIONS.md)
-- [Packaging e distribuzione](docs/PACKAGING.md)
+The documents in `docs/` are written in Italian.
 
-## Screenshot
+- [Architecture and modules](docs/ARCHITECTURE.md) — including how to replace the Markdown or video engine
+- [Security](docs/SECURITY.md)
+- [Video: engine, codecs, limits](docs/VIDEO.md)
+- [Dependencies and licenses](docs/DEPENDENCIES.md)
+- [Decisions and assumptions](docs/DECISIONS.md)
+- [Packaging and distribution](docs/PACKAGING.md)
 
-Gli screenshot ufficiali verranno aggiunti con la prima release; si possono generare aprendo `samples/demo.md`.
+## Screenshots
 
-## Licenza
+Official screenshots will be added with the first release; you can generate them by opening `samples/demo.md`.
 
-[MIT](LICENSE). Le dipendenze hanno licenze permissive compatibili; dettagli in
+## License
+
+[MIT](LICENSE). Dependencies have compatible permissive licenses; details in
 [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md).

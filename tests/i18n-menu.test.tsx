@@ -118,6 +118,14 @@ describe("scelta della lingua", () => {
     expect(screen.getByRole("button", { name: "Drucken" })).toBeTruthy();
   });
 
+  it("la guida si apre nella lingua scelta", async () => {
+    const b = await mount();
+    fireEvent.click(screen.getByRole("button", { name: "Impostazioni" }));
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "fr" } });
+    fireEvent.click(screen.getByRole("button", { name: "Guide" }));
+    expect(b.openHelp).toHaveBeenCalledWith("fr");
+  });
+
   it("un errore già visibile segue il cambio di lingua", async () => {
     await mount(make({ openExternal: vi.fn(), pickDocument: vi.fn(async () => { throw "E_DOC_BINARY"; }) }));
     fireEvent.click(screen.getByRole("button", { name: "Apri" }));

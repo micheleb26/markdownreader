@@ -72,4 +72,4 @@ Se un file è stato spostato o eliminato compare un messaggio e puoi rimuovere l
 Eseguire dalla cartella portable: preferenze, storico, cache e dati del browser incorporato restano in `Data\`.
 
 ## Guida e informazioni
-L'icona «i» nella barra apre la guida illustrata (`help.html`, in italiano) nel browser. Versione e autore sono in fondo a **Impostazioni**.
+L'icona «i» nella barra apre nel browser la guida illustrata nella lingua dell'interfaccia (`help_it-IT.html`, `help_en-US.html`, …). Versione e autore sono in fondo a **Impostazioni**.

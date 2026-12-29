@@ -219,7 +219,7 @@ export const fr: Messages = {
   "settings.restoreTabs": "Rouvrir les onglets au démarrage",
   "E_TABS_LIMIT": "10 onglets au maximum : fermez-en un.",
   "E_TAB_OPEN": "Ce fichier est ouvert dans un autre onglet : fermez-le d'abord.",
-  "help": "Guide (italien)",
+  "help": "Guide",
   "about.version": "Version :",
   "about.author": "Auteur :",
   "E_HELP_MISSING": "Guide utilisateur introuvable.",

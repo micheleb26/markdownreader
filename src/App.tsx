@@ -577,7 +577,7 @@ export function App() {
         <button type="button" className="btn-icon" onClick={() => void print()} disabled={!doc || editing} aria-label={t("print")} title={t("print.title")}>
           <IconPrint />
         </button>
-        <button type="button" className="btn-icon" onClick={() => void backend.openHelp().catch((e) => setError(errorText(e)))} aria-label={t("help")} title={t("help")}>
+        <button type="button" className="btn-icon" onClick={() => void backend.openHelp(i18n.lang).catch((e) => setError(errorText(e)))} aria-label={t("help")} title={t("help")}>
           <IconInfo />
         </button>
         <button type="button" className="btn-icon" onClick={() => setPanel("settings")} aria-label={t("settings")} title={t("settings")}>

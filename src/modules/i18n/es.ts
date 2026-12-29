@@ -219,7 +219,7 @@ export const es: Messages = {
   "settings.restoreTabs": "Reabrir las pestañas al iniciar",
   "E_TABS_LIMIT": "Se pueden abrir como máximo 10 pestañas: cierra una.",
   "E_TAB_OPEN": "Ese archivo está abierto en otra pestaña: ciérrala antes.",
-  "help": "Guía (italiano)",
+  "help": "Guía",
   "about.version": "Versión:",
   "about.author": "Autor:",
   "E_HELP_MISSING": "No se encontró la guía de usuario.",

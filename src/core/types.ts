@@ -52,7 +52,7 @@ export interface Backend {
   cacheClear(): Promise<ClearReport>;
   openExternal(url: string): Promise<void>;
   /** Apre la guida utente nel browser predefinito. */
-  openHelp(): Promise<void>;
+  openHelp(lang: string): Promise<void>;
   print(): Promise<void>;
   /** Contenuto grezzo del file laterale delle annotazioni (`null` se non esiste). Lancia se danneggiato. */
   loadAnnotations(docPath: string): Promise<unknown | null>;

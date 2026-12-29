@@ -249,7 +249,7 @@ describe("guida e informazioni", () => {
   it("l'iconcina apre direttamente la guida", async () => {
     const { backend } = await mount();
     fireEvent.click(screen.getByRole("button", { name: "Guida" }));
-    expect(backend.openHelp).toHaveBeenCalled();
+    expect(backend.openHelp).toHaveBeenCalledWith("it");
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 

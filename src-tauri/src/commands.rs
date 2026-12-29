@@ -102,20 +102,34 @@ pub fn open_external(url: String) -> Result<(), String> {
     open::that_detached(parsed.as_str()).map_err(|_| "E_LINK_OPEN".to_string())
 }
 
+/// Guida per una lingua dell'interfaccia; inglese per le altre. Solo nomi fissi: nessun testo
+/// del frontend entra nel percorso.
+fn help_file(lang: &str) -> &'static str {
+    match lang {
+        "it" => "help_it-IT.html",
+        "es" => "help_es-ES.html",
+        "fr" => "help_fr-FR.html",
+        "de" => "help_de-DE.html",
+        "pt" => "help_pt-BR.html",
+        _ => "help_en-US.html",
+    }
+}
+
 /// Percorsi possibili della guida: risorse dell'installazione, oppure radice del pacchetto
 /// portable (l'eseguibile sta in `App/MarkdownReader/`).
-fn help_candidates(resources: Option<&Path>, exe: Option<&Path>) -> Vec<PathBuf> {
-    let installed = resources.map(|r| r.join("help").join("help.html"));
-    let portable = exe.and_then(|e| e.ancestors().nth(3)).map(|root| root.join("help.html"));
+fn help_candidates(resources: Option<&Path>, exe: Option<&Path>, lang: &str) -> Vec<PathBuf> {
+    let name = help_file(lang);
+    let installed = resources.map(|r| r.join("help").join(name));
+    let portable = exe.and_then(|e| e.ancestors().nth(3)).map(|root| root.join(name));
     installed.into_iter().chain(portable).collect()
 }
 
 /// Apre la guida utente nel browser predefinito. Non accetta percorsi dal frontend.
 #[tauri::command]
-pub fn open_help(app: AppHandle) -> Result<(), String> {
+pub fn open_help(app: AppHandle, lang: String) -> Result<(), String> {
     let resources = app.path().resource_dir().ok();
     let exe = std::env::current_exe().ok();
-    let page = help_candidates(resources.as_deref(), exe.as_deref())
+    let page = help_candidates(resources.as_deref(), exe.as_deref(), &lang)
         .into_iter()
         .find(|p| p.is_file())
         .ok_or_else(|| "E_HELP_MISSING".to_string())?;
@@ -245,7 +259,14 @@ mod help_tests {
         let found = help_candidates(
             Some(Path::new("app")),
             Some(Path::new("pkg/App/MarkdownReader/markdown-reader.exe")),
+            "it",
         );
-        assert_eq!(found, vec![Path::new("app/help/help.html"), Path::new("pkg/help.html")]);
+        assert_eq!(found, vec![Path::new("app/help/help_it-IT.html"), Path::new("pkg/help_it-IT.html")]);
+    }
+
+    #[test]
+    fn lingua_sconosciuta_apre_la_guida_inglese() {
+        assert_eq!(help_file("pt"), "help_pt-BR.html");
+        assert_eq!(help_file("../x"), "help_en-US.html");
     }
 }

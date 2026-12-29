@@ -219,7 +219,7 @@ export const de: Messages = {
   "settings.restoreTabs": "Tabs beim Start wieder öffnen",
   "E_TABS_LIMIT": "Höchstens 10 Tabs können geöffnet sein: Schließen Sie zuerst einen.",
   "E_TAB_OPEN": "Diese Datei ist in einem anderen Tab geöffnet: Schließen Sie ihn zuerst.",
-  "help": "Anleitung (Italienisch)",
+  "help": "Anleitung",
   "about.version": "Version:",
   "about.author": "Autor:",
   "E_HELP_MISSING": "Die Anleitung wurde nicht gefunden.",

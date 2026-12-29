@@ -217,7 +217,7 @@ export const en = {
   "settings.restoreTabs": "Reopen the tabs at startup",
   "E_TABS_LIMIT": "At most 10 tabs can be open: close one first.",
   "E_TAB_OPEN": "That file is open in another tab: close it first.",
-  "help": "User guide (Italian)",
+  "help": "User guide",
   "about.version": "Version:",
   "about.author": "Author:",
   "E_HELP_MISSING": "The user guide was not found.",

@@ -20,7 +20,9 @@ npx tauri build --no-bundle
 powershell -File scripts/make-portable.ps1
 ```
 Output in `out/windows/`: cartella `MarkdownReaderPortable/`, `MarkdownReaderPortable-<versione>.zip` e
-`MarkdownReaderPortable_<versione>.paf.exe` (sorgenti in `packaging/portableapps/`, compreso `help.html`, richiesto dall'installer).
+`MarkdownReaderPortable_<versione>.paf.exe` (sorgenti in `packaging/portableapps/`). La guida è un file per lingua (`help_en-US.html`, `help_it-IT.html`, …) con immagini
+in `Other/Help/Images/`; `help.html`, richiesto dall'installer, è l'indice che rimanda alle lingue. L'app apre il file della lingua
+dell'interfaccia (inglese per le altre); aggiungendo una lingua va aggiornata anche `help_file` in `src-tauri/src/commands.rs`.
 Servono *PortableApps.com Launcher* e *PortableApps.com Installer* in `%LOCALAPPDATA%`; se mancano, lo script salta quei passaggi
 (senza launcher lo zip non è davvero portable).
 
