@@ -1,0 +1,38 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Permessi minimi della finestra principale: solo i comandi dell'app e l'ascolto di eventi.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-open-document",
+    "allow-pick-document",
+    "allow-initial-document",
+    "allow-recent-list",
+    "allow-recent-remove",
+    "allow-recent-clear",
+    "allow-settings-get",
+    "allow-settings-set-theme",
+    "allow-settings-set-language",
+    "allow-cache-info",
+    "allow-cache-clear",
+    "allow-open-external",
+    "allow-open-help",
+    "allow-print-page",
+    "allow-annotations-load",
+    "allow-annotations-save",
+    "allow-pick-pdf-path",
+    "allow-export-pdf",
+    "allow-editor-backup",
+    "allow-editor-save",
+    "allow-editor-set-dirty",
+    "allow-editor-close-app",
+    "allow-session-get",
+    "allow-session-set",
+    "allow-settings-set-restore-tabs",
+    "allow-pick-save-path"
+  ]
+}

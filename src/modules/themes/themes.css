@@ -1,0 +1,118 @@
+/* Variabili CSS dei temi. Ogni tema definisce lo stesso insieme di variabili. */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --fg: #1f2328;
+  --muted: #59636e;
+  --surface: #f6f8fa;
+  --border: #d1d9e0;
+  --accent: #0969da;
+  --code-bg: #eff1f3;
+  --quote-border: #d1d9e0;
+  --mark-bg: #fff2a8;
+  --mark-active-bg: #ffb347;
+  --mark-fg: #1f2328;
+  --accent-fg: #ffffff;
+  --accent-soft: rgb(9 105 218 / 0.1);
+  --desk-bg: #eceff4;
+  --page-bg: var(--bg);
+  --page-shadow: 0 1px 2px rgb(16 24 40 / 0.06), 0 8px 28px rgb(16 24 40 / 0.08);
+  --pop-shadow: 0 12px 40px rgb(16 24 40 / 0.22);
+  --toolbar-bg: rgb(255 255 255 / 0.82);
+  --radius: 12px;
+  --hl-yellow: rgb(255 214 0 / 0.42);
+  --hl-green: rgb(52 199 89 / 0.38);
+  --hl-blue: rgb(64 156 255 / 0.36);
+  --hl-pink: rgb(255 92 168 / 0.36);
+  --hl-orange: rgb(255 149 0 / 0.4);
+  --ul-yellow: #d9a500;
+  --ul-green: #1f9d43;
+  --ul-blue: #2f6fed;
+  --ul-pink: #e0307f;
+  --ul-orange: #e07800;
+  --page-pad-y: 2.5rem;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --line-height: 1.65;
+  --measure: 52rem;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #14171a;
+  --fg: #d8dee4;
+  --muted: #9aa4af;
+  --surface: #1c2024;
+  --border: #323a42;
+  --accent: #6cb6ff;
+  --code-bg: #20262b;
+  --quote-border: #3d4650;
+  --mark-bg: #6b5b00;
+  --mark-active-bg: #b35c00;
+  --mark-fg: #ffffff;
+  --accent-fg: #0b1620;
+  --accent-soft: rgb(108 182 255 / 0.14);
+  --desk-bg: #0d0f12;
+  --page-bg: #181b1f;
+  --page-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 10px 30px rgb(0 0 0 / 0.45);
+  --pop-shadow: 0 12px 40px rgb(0 0 0 / 0.6);
+  --toolbar-bg: rgb(24 27 31 / 0.85);
+  --hl-yellow: rgb(255 214 0 / 0.3);
+  --hl-green: rgb(52 199 89 / 0.3);
+  --hl-blue: rgb(64 156 255 / 0.32);
+  --hl-pink: rgb(255 92 168 / 0.32);
+  --hl-orange: rgb(255 149 0 / 0.32);
+  --ul-yellow: #ffd60a;
+  --ul-green: #4cd964;
+  --ul-blue: #64a8ff;
+  --ul-pink: #ff6fb1;
+  --ul-orange: #ffa033;
+}
+
+[data-theme="sepia"] {
+  color-scheme: light;
+  --bg: #f4ecd8;
+  --fg: #433422;
+  --muted: #7a6850;
+  --surface: #ebe0c4;
+  --border: #d3c4a0;
+  --accent: #8a4b08;
+  --code-bg: #eadfc2;
+  --quote-border: #cdbb92;
+  --mark-bg: #f3d27a;
+  --mark-active-bg: #e8a33d;
+  --mark-fg: #2b2013;
+  --accent-fg: #fff8ea;
+  --accent-soft: rgb(138 75 8 / 0.12);
+  --desk-bg: #e6d9b9;
+  --page-bg: #f8f1de;
+  --page-shadow: 0 1px 2px rgb(67 52 34 / 0.12), 0 8px 28px rgb(67 52 34 / 0.16);
+  --pop-shadow: 0 12px 40px rgb(67 52 34 / 0.3);
+  --toolbar-bg: rgb(244 236 216 / 0.88);
+}
+
+[data-theme="paper"] {
+  color-scheme: light;
+  --bg: #f7f4ec;
+  --fg: #2b2b2b;
+  --muted: #6b675d;
+  --surface: #ece8dc;
+  --border: #d9d3c2;
+  --accent: #5a4a2f;
+  --code-bg: #efebdf;
+  --quote-border: #cfc8b4;
+  --mark-bg: #e9dca0;
+  --mark-active-bg: #d9b85c;
+  --mark-fg: #2b2b2b;
+  --accent-fg: #fbf7ec;
+  --accent-soft: rgb(90 74 47 / 0.12);
+  --desk-bg: #d6cfbf;
+  --page-bg: var(--bg);
+  --page-shadow: 0 1px 3px rgb(0 0 0 / 0.25), 0 8px 24px rgb(0 0 0 / 0.12);
+  --pop-shadow: 0 12px 40px rgb(0 0 0 / 0.28);
+  --toolbar-bg: rgb(247 244 236 / 0.9);
+  --page-pad-y: 3rem;
+  --font-body: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+  --line-height: 1.8;
+  --measure: 40rem;
+}

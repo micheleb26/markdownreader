@@ -1,0 +1,40 @@
+/*
+ * Stile di stampa: indipendente dal tema a schermo (colori ripristinati su carta bianca)
+ * e senza elementi d'interfaccia. Il contenuto scorre su più pagine.
+ */
+@media print {
+  :root, [data-theme] {
+    --bg: #fff; --fg: #000; --muted: #333; --surface: #fff; --border: #999; --accent: #000;
+    --code-bg: #f2f2f2; --quote-border: #999; --desk-bg: #fff; --page-bg: #fff; --page-shadow: none; --accent-soft: transparent;
+    --font-body: Georgia, "Times New Roman", serif; --line-height: 1.5;
+    color-scheme: light;
+  }
+  @page { margin: 18mm; }
+  html, body, #root, .app, .reader { height: auto !important; overflow: visible !important; background: #fff !important; }
+  .app { display: block; }
+  .toolbar, .search-bar, .banner, .dialog-backdrop, .popover, .drop-overlay, .empty-state, .video-start { display: none !important; }
+  .page { border-radius: 0 !important; max-width: none; margin: 0 !important; padding: 0 !important; box-shadow: none !important; min-height: 0 !important; }
+  body { font-size: 11pt; }
+  ::highlight(search-match), ::highlight(search-active) { background-color: transparent; }
+
+  .markdown-body a { color: #000; text-decoration: underline; }
+  .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4, .markdown-body h5, .markdown-body h6 { break-after: avoid; }
+  .markdown-body pre, .markdown-body table, .markdown-body tr, .markdown-body img, .markdown-body blockquote, .markdown-body .media-video { break-inside: avoid; }
+  .markdown-body pre { white-space: pre-wrap; border: 1px solid var(--border); overflow: visible; }
+  .markdown-body table { display: table; overflow: visible; }
+  .markdown-body thead { display: table-header-group; }
+  .markdown-body .media-image { max-width: 100%; max-height: 24cm; }
+  .video-element { display: none !important; }
+  .video-print-fallback { display: block; padding: 0.5em; border: 1px dashed #666; font-style: italic; }
+
+  /* Annotazioni: evidenziazioni e scarabocchi si stampano; strumenti e pannello no. */
+  .workspace { display: block !important; }
+  .tabbar, .context-menu, .annotation-panel, .draw-palette, .selection-bubble, .note-popover { display: none !important; }
+  body, .ink-layer { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .print-notes { display: block; break-before: auto; border-top: 1px solid var(--border); padding-top: 1em; }
+  .print-notes ol { padding-left: 1.4em; }
+  .print-notes li { break-inside: avoid; margin-bottom: 0.8em; }
+  .print-notes blockquote { margin: 0 0 0.2em; font-style: italic; color: var(--muted); }
+  .print-notes p { margin: 0; white-space: pre-wrap; }
+  [data-print-annotations="off"] .ink-layer, [data-print-annotations="off"] .print-notes { display: none !important; }
+}
