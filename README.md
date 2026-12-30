@@ -10,6 +10,10 @@ local documents are read without an Internet connection.
 > macOS not verified yet; Windows installer (NSIS) built and tried; PortableApps.com package (.paf.exe) built and tried; Linux packages built in Docker; macOS not
 > packaged yet (see [docs/PACKAGING.md](docs/PACKAGING.md)).
 
+| Light | Dark | Sepia |
+|:---:|:---:|:---:|
+| ![Markdown Reader, light theme](docs/images/theme-light.png) | ![Markdown Reader, dark theme](docs/images/theme-dark.png) | ![Markdown Reader, sepia theme](docs/images/theme-sepia.png) |
+
 ## Features
 
 - **Tabs** (up to 10) reopened at startup, new document and “Save as”.
@@ -110,10 +114,6 @@ The documents in `docs/` are written in Italian.
 - [Dependencies and licenses](docs/DEPENDENCIES.md)
 - [Decisions and assumptions](docs/DECISIONS.md)
 - [Packaging and distribution](docs/PACKAGING.md)
-
-## Screenshots
-
-Official screenshots will be added with the first release; you can generate them by opening `samples/demo.md`.
 
 ## License
 
