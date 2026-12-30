@@ -1,37 +1,37 @@
-# Sicurezza
+# Security
 
-Il programma è un lettore: **non esegue mai codice proveniente dai documenti**.
+The program is a reader: **it never executes code coming from documents**.
 
-## Modello
+## Model
 
-| Minaccia | Contromisura | Verifica |
+| Threat | Countermeasure | Verification |
 |---|---|---|
-| Script/handler in HTML incorporato | `rehype-sanitize` (schema GitHub, solo `video` aggiunto); niente `script`, `iframe`, `object`, `embed`, `form`, `style`, `on*` | `tests/security.test.tsx` |
-| Schemi pericolosi (`javascript:`, `data:`, `file:`…) | filtrati dal sanitizzatore e da `classifyLink`; `open_external` ammette solo http/https/mailto | `security`, `links` |
-| Codice nei blocchi | solo testo | `markdown`, `security` |
-| Esecuzione dal webview verso Internet | CSP `default-src 'none'`; `img/media-src` solo `mdrmedia`; `connect-src` solo IPC; `frame/object-src 'none'` | `architecture.test.ts`, prova reale (fetch bloccato) |
-| SSRF / reti interne | `net.rs`: solo http(s), porte 80/443/8080/8443, niente credenziali nell'URL, DNS risolto e **tutti** gli indirizzi devono essere pubblici (loopback, privati, link-local, CGNAT, multicast, ULA, mapped, NAT64 bloccati); indirizzo verificato "fissato" nel client (no DNS rebinding); redirect manuali max 5 e rivalidati a ogni salto | test `net`, `media` |
-| Contenuto camuffato | magic number (PNG/JPEG/GIF/WebP/AVIF/BMP, MP4/MOV/MKV/WebM/AVI) oltre al MIME; non riconosciuto = rifiutato e mai salvato | `sniff`, `media` |
-| SVG (script, risorse esterne) | **non visualizzato** né locale né remoto | `media.test.tsx` |
-| Risorse enormi / server lenti | immagini max 25 MiB, timeout connessione 10 s / totale 30 s, blocchi video 4 MiB | `media` |
-| Lettura di file arbitrari via `![](..)` | il backend serve un file locale solo se è riconosciuto come immagine/video; testo, chiavi ecc. → 415 | `media` |
-| Path traversal in cache | nomi = SHA-256 esadecimale | `cache` |
-| Documento malevolo che usa le API native | il webview vede solo comandi con permesso dedicato; nessun permesso `*:default`, fs, shell, http | `architecture.test.ts` |
-| Telemetria | nessuna dipendenza né richiesta automatica | `architecture.test.ts` |
+| Scripts/handlers in embedded HTML | `rehype-sanitize` (GitHub schema, only `video` added); no `script`, `iframe`, `object`, `embed`, `form`, `style`, `on*` | `tests/security.test.tsx` |
+| Dangerous schemes (`javascript:`, `data:`, `file:`…) | filtered by the sanitizer and by `classifyLink`; `open_external` allows only http/https/mailto | `security`, `links` |
+| Code in code blocks | plain text only | `markdown`, `security` |
+| Execution from the webview towards the Internet | CSP `default-src 'none'`; `img/media-src` only `mdrmedia`; `connect-src` only IPC; `frame/object-src 'none'` | `architecture.test.ts`, real-world test (fetch blocked) |
+| SSRF / internal networks | `net.rs`: http(s) only, ports 80/443/8080/8443, no credentials in the URL, DNS is resolved and **all** addresses must be public (loopback, private, link-local, CGNAT, multicast, ULA, mapped, NAT64 are blocked); the verified address is "pinned" in the client (no DNS rebinding); manual redirects, at most 5, revalidated at every hop | tests `net`, `media` |
+| Disguised content | magic number (PNG/JPEG/GIF/WebP/AVIF/BMP, MP4/MOV/MKV/WebM/AVI) in addition to the MIME type; unrecognized = rejected and never saved | `sniff`, `media` |
+| SVG (scripts, external resources) | **not displayed**, neither local nor remote | `media.test.tsx` |
+| Huge resources / slow servers | images up to 25 MiB, connection timeout 10 s / total 30 s, 4 MiB video chunks | `media` |
+| Arbitrary file reads through `![](..)` | the backend serves a local file only if it is recognized as an image/video; text, keys, etc. → 415 | `media` |
+| Path traversal in the cache | file names = hexadecimal SHA-256 | `cache` |
+| Malicious document using the native APIs | the webview only sees commands with a dedicated permission; no `*:default`, fs, shell or http permissions | `architecture.test.ts` |
+| Telemetry | no dependency and no automatic request | `architecture.test.ts` |
 
-## Capability Tauri
+## Tauri capabilities
 
-`src-tauri/capabilities/default.json`: `core:event:allow-listen/unlisten` (solo per il trascinamento dei file) e un
-permesso `allow-<comando>` per ciascuno dei 12 comandi, definiti in `build.rs`. Il dialogo di apertura è invocato dal
-backend, quindi il frontend non ha il permesso `dialog`.
+`src-tauri/capabilities/default.json`: `core:event:allow-listen/unlisten` (only for file drag and drop) and one
+`allow-<command>` permission for each command defined in `build.rs`. The open dialog is invoked by the
+backend, so the frontend does not have the `dialog` permission.
 
-## Scrittura accanto al documento
-L'unica scrittura fuori da cache/impostazioni è `.nome.md.json` (annotazioni) accanto al Markdown e il PDF scelto dall'utente. Il JSON è validato (≤10 MB, palette chiusa, numeri finiti), non è mai eseguito né interpretato come HTML, e un file danneggiato non viene sovrascritto. Vedi [ANNOTATIONS.md](ANNOTATIONS.md).
+## Writing next to the document
+The only writes outside the cache/settings are `.name.md.json` (annotations) next to the Markdown file and the PDF chosen by the user. The JSON is validated (≤10 MB, closed color palette, finite numbers), is never executed or interpreted as HTML, and a damaged file is not overwritten. See [ANNOTATIONS.md](ANNOTATIONS.md).
 
-## Limiti noti
+## Known limitations
 
-- `style-src` include `'unsafe-inline'` (necessario per gli stili inline di React); il sanitizzatore elimina comunque
-  ogni attributo `style` proveniente dai documenti.
-- Un documento può far aprire (con un clic dell'utente) link http/https/mailto nel browser predefinito.
-- Un video remoto è validato sul primo blocco (magic number); i blocchi successivi dello stesso URL si fidano di quella verifica.
-- Percorsi locali assoluti fuori dalla cartella del documento sono ammessi se il file è un'immagine/video valido.
+- `style-src` includes `'unsafe-inline'` (required for React inline styles); the sanitizer still removes
+  every `style` attribute coming from documents.
+- A document can cause http/https/mailto links to open in the default browser (when the user clicks them).
+- A remote video is validated on its first chunk (magic number); later chunks of the same URL rely on that check.
+- Absolute local paths outside the document's folder are allowed if the file is a valid image/video.

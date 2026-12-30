@@ -106,7 +106,7 @@ Full guide: [docs/USER_GUIDE.md](docs/USER_GUIDE.md). In short: `Ctrl+O` open, `
 
 ## Technical documentation
 
-The documents in `docs/` are written in Italian.
+The documents in `docs/` are written in Italian, except the security document, which is in English.
 
 - [Architecture and modules](docs/ARCHITECTURE.md) — including how to replace the Markdown or video engine
 - [Security](docs/SECURITY.md)
